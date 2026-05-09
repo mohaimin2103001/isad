@@ -1,0 +1,389 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{top=1in,bottom=1in,left=1.25in,right=1in}
+\setlength{\headheight}{22pt}
+\addtolength{\topmargin}{-10pt}
+\usepackage{graphicx,xcolor,titlesec,fancyhdr,caption,enumitem}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,shadows,trees,mindmap,backgrounds}
+\usepackage{pgfgantt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\parskip}{3pt}
+
+\definecolor{primary}{RGB}{14,52,97}
+\definecolor{secondary}{RGB}{34,139,34}
+\definecolor{accent}{RGB}{200,30,30}
+\definecolor{boxbg}{RGB}{245,247,250}
+\definecolor{waltonblue}{RGB}{0,85,165}
+\definecolor{darkgray}{RGB}{80,80,80}
+
+\newtcolorbox{visionbox}[1]{enhanced,arc=3mm,colback=boxbg,colframe=waltonblue,
+  coltitle=white,fonttitle=\bfseries\large,title={#1},drop shadow,
+  attach boxed title to top left={xshift=6mm,yshift=-3mm},
+  boxed title style={colback=waltonblue,arc=2mm}}
+\newtcolorbox{problembox}[1]{enhanced,arc=3mm,colback=red!4,colframe=accent,
+  coltitle=white,fonttitle=\bfseries,title={#1},drop shadow,
+  attach boxed title to top left={xshift=6mm,yshift=-3mm},
+  boxed title style={colback=accent,arc=2mm}}
+\newtcolorbox{recommendationbox}[1]{enhanced,arc=3mm,colback=green!4,colframe=secondary,
+  coltitle=white,fonttitle=\bfseries,title={#1},drop shadow,
+  attach boxed title to top left={xshift=6mm,yshift=-3mm},
+  boxed title style={colback=secondary,arc=2mm}}
+\newtcolorbox{keybox}{enhanced,arc=2mm,colback=primary!5,colframe=primary,
+  boxrule=0.8pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primary}}{\chaptertitlename\ \thechapter}{10pt}{\Huge}
+  [\vspace{1ex}{\color{waltonblue}\titlerule[2pt]}]
+\titlespacing*{\chapter}{0pt}{-20pt}{25pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{primary}}{\thesection}{1em}{}
+  [\vspace{.3ex}{\color{waltonblue!60}\titlerule[.8pt]}]
+\titleformat{\subsection}{\normalfont\large\bfseries\color{primary!85!black}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{waltonblue}}{\thesubsubsection}{1em}{}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{waltonblue}{\textbf{Information System Analysis \& Design}}}
+\fancyhead[R]{\small\textcolor{waltonblue}{\textbf{Walton Group -- CSE, RUET}}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{waltonblue}\leaders\hrule height\headrulewidth\hfill}}
+
+\tikzset{
+  process/.style={rectangle,rounded corners,minimum width=3cm,minimum height=1.1cm,
+    text centered,draw=waltonblue,fill=boxbg,text width=2.8cm,drop shadow,font=\small\sffamily},
+  wideproc/.style={rectangle,rounded corners,minimum width=5cm,minimum height=1cm,
+    text centered,draw=waltonblue,fill=boxbg,text width=5cm,drop shadow,font=\small\sffamily},
+  arrow/.style={thick,->,>=Stealth,draw=waltonblue!80},
+  biarrow/.style={thick,<->,>=Stealth,draw=waltonblue!80},
+  hub/.style={circle,minimum size=2.4cm,text centered,draw=primary,fill=primary,
+    text=white,font=\bfseries\small\sffamily,drop shadow},
+  spoke/.style={rectangle,rounded corners,minimum width=2.4cm,minimum height=0.9cm,
+    text centered,draw=primary,fill=boxbg,font=\small\sffamily,drop shadow},
+  phase/.style={rectangle,rounded corners,minimum width=2.8cm,minimum height=1.3cm,
+    text centered,text width=2.6cm,draw=waltonblue,fill=waltonblue,
+    text=white,font=\small\bfseries\sffamily,drop shadow}
+}
+
+\begin{document}
+% TITLE PAGE
+\begin{titlepage}
+\begin{tcolorbox}[enhanced,width=\textwidth,height=\textheight,
+  colback=white,colframe=waltonblue,boxrule=4pt,arc=8mm,drop shadow]
+\centering\vspace*{0.8cm}
+{\LARGE\bfseries\textcolor{primary}{RAJSHAHI UNIVERSITY OF ENGINEERING \& TECHNOLOGY}}\\[0.3cm]
+{\Large\bfseries Department of Computer Science \& Engineering}\\[0.2cm]
+{\normalsize Rajshahi -- 6204, Bangladesh}\\[1.1cm]
+\begin{tikzpicture}
+  \node[draw=waltonblue,line width=2.5pt,circle,minimum size=3.8cm,fill=boxbg,drop shadow]
+    {\Large\bfseries\textsf{RUET LOGO}};
+\end{tikzpicture}\\[0.9cm]
+\begin{tcolorbox}[enhanced,width=0.86\textwidth,center,colback=primary,colframe=primary,arc=4mm]
+  \centering{\Large\bfseries\textcolor{white}{COURSE: Information System Analysis \& Design}}\\[0.1cm]
+  {\normalsize\textcolor{white!85!gray}{Course Code: CSE-3218}}
+\end{tcolorbox}
+\vspace{0.6cm}
+{\Huge\bfseries\textcolor{waltonblue}{``Walton'' Group}}\\[0.1cm]
+{\large\textcolor{darkgray}{A Comprehensive System Analysis Report}}\\[1.1cm]
+\begin{minipage}{0.48\textwidth}
+  \begin{tcolorbox}[colback=boxbg,colframe=waltonblue,arc=3mm]
+    \textbf{\textcolor{waltonblue}{Submitted By:}}\\[0.2cm]
+    Md.\ Wariul Mohaimin \hfill \textbf{2103001}\\[2pt]
+    Sumaiya Ahmed Arpita \hfill \textbf{2103002}\\[2pt]
+    Arittro Sarkar \hfill \textbf{2103003}\\[2pt]
+    Md.\ Nasim Al Jubayer \hfill \textbf{2103004}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}
+  \begin{tcolorbox}[colback=boxbg,colframe=secondary,arc=3mm]
+    \textbf{\textcolor{secondary}{Submitted To:}}\\[0.2cm]
+    \textbf{Dr.\ Md.\ Rabiul Islam}\\[2pt]
+    Professor\\[2pt]
+    Dept.\ of CSE, RUET\\[2pt]
+    Rajshahi -- 6204
+  \end{tcolorbox}
+\end{minipage}
+\vfill
+{\large\bfseries\today}
+\end{tcolorbox}
+\end{titlepage}
+
+% ABSTRACT
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{keybox}
+This report presents a comprehensive \textbf{Information System Analysis and Design} study for
+\textbf{Walton Hi-Tech Industries PLC}, one of Bangladesh's leading electronics and technology
+manufacturing corporations. The report is structured into three major chapters:
+(1)~\textit{Recognition of Need} -- identifies Walton's core operational and technological
+challenges; (2)~\textit{Initial Feasibility Study} -- evaluates proposed solutions against
+Technical, Economic, and Operational (TEO) criteria; and (3)~\textit{Project Planning} --
+outlines stakeholder management, schedules, risk mitigation, and quality frameworks.
+
+Walton's rapid expansion -- spanning over 40 countries and employing more than 35,000 staff --
+has introduced significant operational complexities in IT infrastructure dependency, enterprise
+system integration, R\&D capabilities, technological adaptation, and workforce skill gaps.
+The feasibility study confirms that structured, phased solutions are viable and advantageous.
+A detailed project plan with Gantt charts, stakeholder matrices, and risk matrices is provided.
+\end{keybox}
+\newpage
+
+\tableofcontents\newpage
+\listoffigures\newpage
+\listoftables\newpage
+
+% ================================================================
+\chapter{Recognition of Need}
+% ================================================================
+
+\section{Introduction}
+
+In the era of rapid technological advancement and industrial growth, manufacturing companies
+play a critical role in shaping a nation's economic and technological development.
+\textbf{Walton Hi-Tech Industries PLC}, a leading electronics manufacturing company in
+Bangladesh, represents a significant case of industrial transformation and innovation.
+
+Founded in \textbf{2006}, Walton started its journey with the production of refrigerators and
+has gradually expanded into a diversified manufacturing giant. The company now produces:
+\begin{itemize}[label=\textcolor{waltonblue}{$\blacktriangleright$},leftmargin=*]
+  \item Air conditioners, televisions, smartphones, and home appliances
+  \item Electrical equipment, lighting solutions, cables, and circuit breakers
+  \item Lifts, compressors, and renewable energy (solar) systems
+\end{itemize}
+
+With operations spanning \textbf{more than 40 countries} and a workforce exceeding
+\textbf{35,000 employees}, Walton has established a strong global presence. Its rapid expansion
+and commitment to innovation have contributed significantly to Bangladesh's industrial and
+technological growth. Despite its success, Walton faces several operational challenges,
+particularly in quality assurance and supply chain management. This chapter identifies the need
+for analysing these issues and developing structured solutions.
+
+\begin{figure}[htbp]
+\centering
+\framebox[\textwidth]{\rule{0pt}{5.5cm}\quad\LARGE\textcolor{gray!55}{[Insert Walton Hi-Tech Industries PLC Headquarters Image]}}
+\caption{Walton Hi-Tech Industries PLC -- Headquarters, Chandra, Gazipur}
+\label{fig:walton_hq}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=18pt, width=13cm, height=6cm,
+  symbolic x coords={2006,2008,2010,2012,2014,2016,2018,2020,2022},
+  xtick=data, ylabel={Revenue (BDT Billion, Est.)},
+  xlabel={Year}, ymin=0, ymax=45,
+  nodes near coords, every node near coord/.style={font=\tiny},
+  grid=major, grid style={dashed,gray!30},
+  title={\textbf{Walton Revenue Growth Trajectory (Estimated)}},
+  title style={color=primary,font=\bfseries},
+  tick label style={font=\small},
+  label style={font=\small\bfseries,color=primary}]
+\addplot[fill=waltonblue!80,draw=waltonblue] coordinates
+  {(2006,0.5)(2008,1.2)(2010,3)(2012,6)(2014,10)(2016,16)(2018,22)(2020,28)(2022,38)};
+\end{axis}
+\end{tikzpicture}
+\caption{Walton Estimated Revenue Growth (2006--2022)}
+\label{fig:revenue}
+\end{figure}
+
+\subsection{Evolution and Industrial Growth of Walton}
+
+Walton's development demonstrates a steady transition from a local manufacturer to a global
+industrial entity across three distinct phases:
+\begin{itemize}[label=\textcolor{primary}{\textbf{$\bullet$}},leftmargin=*]
+  \item \textbf{Initial Phase (2006--2010):} Refrigerator production, expanding to television
+    manufacturing and export activities. Main plant established in Chandra, Gazipur.
+  \item \textbf{Expansion Phase (2011--2017):} Diversification into air conditioners, home
+    appliances, and fans. A major milestone was Bangladesh's first compressor manufacturing
+    plant in 2017, reducing import dependency.
+  \item \textbf{Modernization Phase (2018--Present):} Investment in lift production, cable
+    manufacturing, and renewable energy. Listed on major stock exchanges; export network
+    expanded to over 40 nations.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.1cm]
+  \draw[ultra thick,waltonblue,-{Stealth[scale=1.4]}](0,0)--(10.5,0)
+    node[right,font=\small\bfseries]{Time};
+  \node[phase,fill=waltonblue,text width=2.6cm] at (1.8,2.2)
+    {\textbf{Initial Phase}\\2006--2010};
+  \draw[thick,waltonblue](1.8,0.1)--(1.8,1.75);
+  \fill[accent](1.8,0) circle(5pt);
+  \node[below,font=\tiny,align=center] at (1.8,-0.35){Fridges, TVs\\\& Export};
+
+  \node[phase,fill=secondary,text width=2.8cm] at (5.2,-2.2)
+    {\textbf{Expansion Phase}\\2011--2017};
+  \draw[thick,secondary](5.2,-0.1)--(5.2,-1.75);
+  \fill[accent](5.2,0) circle(5pt);
+  \node[above,font=\tiny,align=center] at (5.2,0.35){ACs, Compressors\\\& Global Export};
+
+  \node[phase,fill=primary,text width=2.8cm] at (8.8,2.2)
+    {\textbf{Modernization}\\2018--Present};
+  \draw[thick,primary](8.8,0.1)--(8.8,1.75);
+  \fill[accent](8.8,0) circle(5pt);
+  \node[below,font=\tiny,align=center] at (8.8,-0.35){Lifts, Solar\\\& Stock Exchange};
+\end{tikzpicture}
+\caption{Walton Industrial Growth Timeline (2006--2023)}
+\label{fig:timeline}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\framebox[\textwidth]{\rule{0pt}{4cm}\quad\Large\textcolor{gray!55}{[Insert Detailed Walton Product Evolution Timeline Chart Here]}}
+\caption{Walton Product Line Evolution and Timeline Infographic}
+\label{fig:timeline_img}
+\end{figure}
+
+\subsection{Vision, Mission and Strategic Direction}
+
+Walton operates under a structured strategic framework aligning with both corporate objectives
+and national development goals.
+
+\begin{visionbox}{Vision, Mission \& Strategic Direction}
+\textbf{Vision:}\\
+To establish Walton as a globally recognised brand in electronics and technology manufacturing
+known for quality, innovation, and sustainability.\\[0.2cm]
+\textbf{Mission:}\\
+To provide high-quality, affordable, and innovative products while ensuring customer
+satisfaction, environmental responsibility, and industrial sustainability.\\[0.2cm]
+\textbf{Core Values:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Innovation and continuous improvement
+  \item Customer-centricity and quality excellence
+  \item Environmental consciousness and sustainability
+  \item Employee empowerment and organisational integrity
+\end{itemize}
+\vspace{0.15cm}
+\textbf{Strategic Direction:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Strengthening local manufacturing capabilities
+  \item Expanding international market presence
+  \item Investing in research and development
+  \item Aligning with Bangladesh's Vision 2041
+\end{itemize}
+\end{visionbox}
+
+\begin{figure}[htbp]
+\centering
+\framebox[\textwidth]{\rule{0pt}{5cm}\quad\Large\textcolor{gray!55}{[Insert Walton Strategic Framework Diagram / Infographic]}}
+\caption{Walton Strategic Framework}
+\label{fig:framework}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=2cm]
+  \node[phase,fill=waltonblue,text width=2.8cm](V){Vision\\Global Tech Brand};
+  \node[phase,fill=secondary,right=of V,text width=2.8cm](M){Mission\\Quality \& Affordability};
+  \node[phase,fill=accent,right=of M,text width=2.8cm](Va){Core Values\\Integrity \& Trust};
+  \node[wideproc,below=1.4cm of M,minimum width=10cm,text width=10cm,
+    fill=secondary!20,draw=secondary](S)
+    {\textbf{Strategic Direction:} R\&D $|$ Local Manufacturing $|$ Global Expansion $|$ Vision 2041};
+  \draw[arrow](V)--(M); \draw[arrow](M)--(Va);
+  \draw[arrow](V)|-(S); \draw[arrow](M)--(S); \draw[arrow](Va)|-(S);
+\end{tikzpicture}
+\caption{Walton Strategic Alignment Model}
+\label{fig:stratmodel}
+\end{figure}
+
+\subsection{Organizational Structure and Functional Operations}
+
+Walton follows a hierarchical structure to manage its large-scale operations efficiently.
+The structure includes:
+\begin{itemize}[label=\textcolor{primary}{$\blacktriangleright$},leftmargin=*]
+  \item \textbf{Top-Level Management:} Chairman and CEO -- organisational vision and governance.
+  \item \textbf{Executive Leadership:} Functional heads in Production, Finance, HR, Marketing.
+  \item \textbf{Technical Divisions:} Engineering, manufacturing operations, and R\&D teams.
+  \item \textbf{Support Functions:} Supply chain, quality assurance, logistics, and IT.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  every node/.style={fill=boxbg,draw=waltonblue,rounded corners,align=center,
+    drop shadow,font=\small\sffamily},
+  level 1/.style={sibling distance=4cm,level distance=2.1cm},
+  level 2/.style={sibling distance=2.2cm,level distance=2.1cm},
+  edge from parent/.style={draw=waltonblue,thick,->,>=Stealth}]
+  \node[fill=primary,text=white,font=\bfseries,minimum width=4.5cm,minimum height=0.9cm]
+    {Chairman \& CEO}
+    child{node[fill=waltonblue,text=white,text width=3cm]
+      {\textbf{Executive Leadership}\\(Functional Heads)}
+      child{node[text width=2.1cm]{Engineering\\\& R\&D}}
+      child{node[text width=2.1cm]{Supply Chain\\\& QA}}
+      child{node[text width=2.1cm]{Finance\\\& HR}}
+    };
+\end{tikzpicture}
+\caption{Walton Organizational Hierarchy Diagram}
+\label{fig:hierarchy}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Walton Organizational Division Summary}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+\textbf{Division} & \textbf{Key Functions} & \textbf{Headcount (Approx.)} \\
+\midrule
+Top Management & Strategic direction, budget approval, governance & 20+ \\
+Engineering \& R\&D & Product design, process innovation, embedded systems & 3,000+ \\
+Manufacturing & Production operations, quality control & 15,000+ \\
+Supply Chain & Procurement, inventory, distribution & 5,000+ \\
+Sales \& Marketing & Branding, domestic/export sales & 8,000+ \\
+IT \& Digital & ERP, network, data management, cybersecurity & 500+ \\
+HR \& Administration & Recruitment, training, welfare, compliance & 1,000+ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Industrial Impact and Operational Capabilities}
+
+Walton has made significant contributions to Bangladesh's industrial and economic development:
+\begin{itemize}[label=\textcolor{secondary}{\checkmark},leftmargin=*]
+  \item Promoting local manufacturing and reducing import substitution burden
+  \item Creating large-scale employment opportunities across rural and urban areas
+  \item Expanding export earnings through international trade partnerships
+  \item Developing advanced industrial infrastructure and modern manufacturing facilities
+  \item Contributing to technology self-reliance with in-house compressor manufacturing
+  \item Investing in renewable energy -- solar panels and green manufacturing practices
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=14pt, width=11cm, height=5.5cm,
+  symbolic y coords={Solar,Exports,Employees,Countries,Products},
+  ytick=data, xmin=0, xmax=110,
+  nodes near coords, every node near coord/.style={font=\tiny},
+  xlabel={Scale Indicator (\%)},
+  title={\textbf{Walton Operational Reach -- Normalised Indicators}},
+  title style={color=primary,font=\bfseries},
+  grid=major, grid style={dashed,gray!30},
+  tick label style={font=\small},
+  label style={font=\small\bfseries,color=primary}]
+\addplot[fill=waltonblue!75,draw=waltonblue] coordinates
+  {(30,Solar)(75,Exports)(95,Employees)(70,Countries)(100,Products)};
+\end{axis}
+\end{tikzpicture}
+\caption{Walton Operational Reach Indicators}
+\label{fig:reach}
+\end{figure}
+
+The company's operational strength lies in its integrated manufacturing system, which includes
+in-house production of key components such as compressors and electronic parts. Despite these
+strengths, maintaining consistency across such a large and diverse system presents challenges
+that demand structured system analysis.
+
+\end{document}

@@ -1,0 +1,1129 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{top=1in,bottom=1in,left=1.25in,right=1in}
+\setlength{\headheight}{22pt}
+\addtolength{\topmargin}{-10pt}
+\usepackage{graphicx,xcolor,titlesec,fancyhdr,caption,enumitem}
+\usepackage{placeins}
+\usepackage{booktabs,tabularx,multirow,array}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,shadows,trees,mindmap,backgrounds}
+\usepackage{pgfgantt}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{pifont}
+\usepackage{textcomp}
+\usepackage{newunicodechar}
+% Map common Unicode symbols to LaTeX equivalents to avoid missing-glyph warnings
+\newunicodechar{●}{\textbullet}
+\newunicodechar{✓}{\ding{51}}
+\newunicodechar{➤}{\ensuremath{\rightarrow}}
+\newunicodechar{⚠}{\textbf{Warning:}}
+\newunicodechar{—}{---}
+\setlength{\parskip}{3pt}
+
+\definecolor{primary}{RGB}{14,52,97}
+\definecolor{secondary}{RGB}{34,139,34}
+\definecolor{accent}{RGB}{200,30,30}
+\definecolor{boxbg}{RGB}{245,247,250}
+\definecolor{waltonblue}{RGB}{0,85,165}
+\definecolor{darkgray}{RGB}{80,80,80}
+
+\newtcolorbox{visionbox}[1]{enhanced,arc=3mm,colback=boxbg,colframe=waltonblue,
+  coltitle=white,fonttitle=\bfseries\large,title={#1},drop shadow,
+  attach boxed title to top left={xshift=6mm,yshift=-3mm},
+  boxed title style={colback=waltonblue,arc=2mm}}
+\newtcolorbox{problembox}[1]{enhanced,arc=3mm,colback=red!4,colframe=accent,
+  coltitle=white,fonttitle=\bfseries,title={#1},drop shadow,
+  attach boxed title to top left={xshift=6mm,yshift=-3mm},
+  boxed title style={colback=accent,arc=2mm}}
+\newtcolorbox{recommendationbox}[1]{enhanced,arc=3mm,colback=green!4,colframe=secondary,
+  coltitle=white,fonttitle=\bfseries,title={#1},drop shadow,
+  attach boxed title to top left={xshift=6mm,yshift=-3mm},
+  boxed title style={colback=secondary,arc=2mm}}
+\newtcolorbox{keybox}{enhanced,arc=2mm,colback=primary!5,colframe=primary,
+  boxrule=0.8pt,left=4pt,right=4pt,top=4pt,bottom=4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{primary}}{\chaptertitlename\ \thechapter}{10pt}{\Huge}
+  [\vspace{1ex}{\color{waltonblue}\titlerule[2pt]}]
+\vfill
+\titleformat{\subsection}{\normalfont\large\bfseries\color{primary!85!black}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{waltonblue}}{\thesubsubsection}{1em}{}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{waltonblue}{\textbf{Information System Analysis \& Design}}}
+\fancyhead[R]{\small\textcolor{waltonblue}{\textbf{Walton Group -- CSE, RUET}}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{waltonblue}\leaders\hrule height\headrulewidth\hfill}}
+
+\tikzset{
+  process/.style={rectangle,rounded corners,minimum width=3cm,minimum height=1.1cm,
+    text centered,draw=waltonblue,fill=boxbg,text width=2.8cm,drop shadow,font=\small\sffamily},
+  wideproc/.style={rectangle,rounded corners,minimum width=5cm,minimum height=1cm,
+    text centered,draw=waltonblue,fill=boxbg,text width=5cm,drop shadow,font=\small\sffamily},
+  arrow/.style={thick,->,>=Stealth,draw=waltonblue!80},
+  biarrow/.style={thick,<->,>=Stealth,draw=waltonblue!80},
+  hub/.style={circle,minimum size=2.4cm,text centered,draw=primary,fill=primary,
+    text=white,font=\bfseries\small\sffamily,drop shadow},
+  spoke/.style={rectangle,rounded corners,minimum width=2.4cm,minimum height=0.9cm,
+    text centered,draw=primary,fill=boxbg,font=\small\sffamily,drop shadow},
+  phase/.style={rectangle,rounded corners,minimum width=2.8cm,minimum height=1.3cm,
+    text centered,text width=2.6cm,draw=waltonblue,fill=waltonblue,
+    text=white,font=\small\bfseries\sffamily,drop shadow}
+}
+
+\begin{document}
+% TITLE PAGE
+\begin{titlepage}
+\begin{tcolorbox}[enhanced,width=\textwidth,height=\textheight,
+  colback=white,colframe=waltonblue,boxrule=4pt,arc=8mm,drop shadow]
+\centering\vspace*{0.5cm}
+{\LARGE\bfseries\textcolor{primary}{RAJSHAHI UNIVERSITY OF ENGINEERING \& TECHNOLOGY}}\\[0.2cm]
+{\Large\bfseries Department of Computer Science \& Engineering}\\[0.1cm]
+{\normalsize Rajshahi -- 6204, Bangladesh}\\[0.8cm]
+\begin{center}
+  \includegraphics[height=2.8cm]{ruetlogo.jpg}\\[0.6cm]
+  \includegraphics[height=2.8cm]{waltonlogo.jpg}
+\end{center}
+\vspace{0.8cm}
+\begin{tcolorbox}[enhanced,width=0.86\textwidth,center,colback=primary,colframe=primary,arc=4mm]
+  \centering{\Large\bfseries\textcolor{white}{COURSE: Information System Analysis \& Design}}\\[0.05cm]
+  {\normalsize\textcolor{white!85!gray}{Course Code: CSE-3218}}
+\end{tcolorbox}
+\vspace{0.5cm}
+{\Huge\bfseries\textcolor{waltonblue}{``Walton'' Group}}\\[0.05cm]
+{\large\textcolor{darkgray}{A Comprehensive System Analysis Report}}\\[0.8cm]
+\begin{minipage}{0.48\textwidth}
+  \begin{tcolorbox}[colback=boxbg,colframe=waltonblue,arc=3mm]
+    \textbf{\textcolor{waltonblue}{Submitted By:}}\\[0.15cm]
+    Md.\ Wariul Mohaimin \hfill \textbf{2103001}\\[1pt]
+    Sumaiya Ahmed Arpita \hfill \textbf{2103002}\\[1pt]
+    Arittro Sarkar \hfill \textbf{2103003}\\[1pt]
+    Md.\ Nasim Al Jubayer \hfill \textbf{2103004}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}{0.46\textwidth}
+  \begin{tcolorbox}[colback=boxbg,colframe=secondary,arc=3mm]
+    \textbf{\textcolor{secondary}{Submitted To:}}\\[0.15cm]
+    \textbf{Dr.\ Md.\ Rabiul Islam}\\[2pt]
+    Professor\\[2pt]
+    Dept.\ of CSE, RUET\\[2pt]
+    Rajshahi -- 6204
+  \end{tcolorbox}
+\end{minipage}
+\vfill
+\end{tcolorbox}
+\end{titlepage}
+
+% TABLE OF CONTENTS
+\tableofcontents\newpage
+\listoffigures\newpage
+\listoftables\newpage
+
+% ================================================================
+\chapter{Recognition of Need}
+% ================================================================
+
+\section{Introduction}
+
+In the era of rapid technological advancement and industrial growth, manufacturing companies play a critical role in shaping a nation's economic and technological development. \textbf{Walton Hi-Tech Industries PLC}, a leading electronics manufacturing company in Bangladesh, represents a significant case of industrial transformation and innovation. 
+
+Founded in \textbf{2006}, Walton started its journey with the production of refrigerators and has gradually expanded into a diversified manufacturing giant. The company now produces a wide range of products including air conditioners, televisions, smartphones, home appliances, and electrical equipment. Over the years, Walton has successfully positioned itself as one of the most trusted and dominant brands in the Bangladeshi electronics market. 
+
+With operations spanning \textbf{more than 40 countries} and a workforce exceeding \textbf{35,000 employees}, Walton has established a strong global presence. Its rapid expansion and commitment to innovation have contributed significantly to Bangladesh's industrial and technological growth. Despite its success, Walton faces several operational challenges, particularly in quality assurance and supply chain management, which may affect its long-term competitiveness and global vision. 
+
+This chapter identifies the need for analyzing these issues and developing structured solutions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure1.1.jpg}
+\caption{Walton Hi-Tech Industries PLC}
+\label{fig:walton_logo}
+\end{figure}
+\FloatBarrier
+
+\subsection{Evolution and Industrial Growth of Walton}
+
+Walton's development over time demonstrates a steady transition from a local manufacturer to a global industrial entity.
+
+\subsubsection*{Initial Phase (2006--2010):}
+Walton started with refrigerator production and soon expanded into television manufacturing and export activities. During this phase, the company established its brand identity in the domestic market.
+
+\subsubsection*{Expansion Phase (2011--2017):}
+The company diversified its product line by introducing air conditioners, home appliances, and fans. A major milestone was the establishment of Bangladesh's first compressor manufacturing plant in 2017, showcasing the company's commitment to self-sufficiency.
+
+\subsubsection*{Modernization Phase (2018--Present):}
+Walton invested in advanced manufacturing facilities including lift production, cable manufacturing, and renewable energy initiatives such as solar power generation. It also entered capital markets by being listed on major stock exchanges, demonstrating its financial strength and credibility.
+
+This continuous expansion reflects Walton's strategic vision to become a technology-driven manufacturing leader. The company's growth trajectory shows remarkable resilience, adaptability, and commitment to innovation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure1.2.jpg}
+\caption{Walton Growth Timeline (2006--2023)}
+\label{fig:timeline}
+\end{figure}
+\FloatBarrier
+
+\subsection{Vision, Mission and Strategic Direction}
+
+Walton operates under a structured strategic framework that aligns with both corporate objectives and national development goals.
+
+\begin{visionbox}{Vision, Mission \& Strategic Direction}
+\textbf{Vision:}\\
+To establish Walton as a globally recognized brand in electronics and technology manufacturing known for quality, innovation, and sustainability.\\[0.2cm]
+
+\textbf{Mission:}\\
+To provide high-quality, affordable, and innovative products while ensuring customer satisfaction, environmental responsibility, and industrial sustainability.\\[0.2cm]
+
+\textbf{Core Values:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Innovation and continuous improvement
+  \item Customer-centricity and quality excellence
+  \item Environmental consciousness and sustainability
+  \item Employee empowerment and organizational integrity
+\end{itemize}
+
+\textbf{Strategic Direction:}
+\begin{itemize}[leftmargin=*,nosep]
+  \item Strengthening local manufacturing capabilities
+  \item Expanding international market presence
+  \item Investing in research and development
+  \item Aligning with Bangladesh's Vision 2041
+\end{itemize}
+\end{visionbox}
+
+This strategic orientation allows Walton to maintain a balance between growth and sustainability while meeting evolving customer expectations and global market demands.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure1.3.jpg}
+\caption{Walton Strategic Framework}
+\label{fig:framework}
+\end{figure}
+\FloatBarrier
+
+\subsection{Organizational Structure and Functional Operations}
+
+Walton follows a hierarchical organizational structure to manage its large-scale operations efficiently. The structure includes:
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Top-Level Management:} Chairman and Chief Executive Officer (CEO) responsible for setting strategic direction and organizational governance.
+
+\item \textbf{Executive Leadership:} Functional heads for Production, Finance, Human Resources, and Marketing departments.
+
+\item \textbf{Technical Divisions:} Engineering departments, manufacturing operations, and Research \& Development teams responsible for innovation and product development.
+
+\item \textbf{Support Functions:} Supply chain management, quality assurance, logistics, and Information Technology divisions supporting core operations.
+\end{enumerate}
+
+This structured system ensures effective coordination across departments and supports timely decision-making processes in a complex industrial environment. The multi-layered structure enables delegation of responsibilities and clear accountability throughout the organization.
+
+\subsection{Industrial Impact and Operational Capabilities}
+
+Walton has made significant contributions to Bangladesh's industrial and economic development:
+
+\begin{itemize}[label=\textcolor{primary}{$\blacktriangleright$},leftmargin=*]
+  \item Promoting local manufacturing and import substitution initiatives
+  \item Creating large-scale employment opportunities across rural and urban areas
+  \item Expanding export earnings through international trade partnerships
+  \item Developing advanced industrial infrastructure and modern manufacturing facilities
+  \item Contributing to technology self-reliance with in-house compressor manufacturing
+  \item Investing in renewable energy initiatives including solar panels and green manufacturing practices
+\end{itemize}
+
+The company's operational strength lies in its integrated manufacturing system, which includes in-house production of key components such as compressors and electronic parts. Despite these strengths, maintaining consistency across such a large and diverse system presents several challenges that demand structured analysis and continuous improvement.
+
+\newpage
+
+\section{Identification of Key Problems}
+
+As Walton Hi-Tech Industries PLC continues its rapid expansion in both domestic and international markets, the complexity of its operations has increased significantly. While the company has achieved remarkable growth in manufacturing and global presence, this expansion has also introduced several technology-driven and IT-related challenges. 
+
+In today's competitive industrial environment, strong technological capability, efficient IT infrastructure, and continuous innovation are critical for sustaining growth. However, gaps in these areas can limit operational efficiency, increase dependency on external resources, and slow down decision-making processes. 
+
+The following key problems highlight major IT, technological, and innovation-related challenges currently faced by Walton:
+
+\subsection{Problem 01: Technological Adaptation and Innovation Gap}
+
+With increasing global competition, Walton must continuously adopt advanced technologies to remain competitive. However, the organization faces several barriers:
+
+\begin{problembox}{Technological Barriers}
+\begin{itemize}[nosep]
+  \item High cost of adopting new technologies
+  \item Difficulty in integrating modern systems with existing infrastructure
+  \item Slow pace of innovation compared to global competitors
+\end{itemize}
+\end{problembox}
+
+These challenges hinder Walton's ability to rapidly adapt to technological changes and maintain a competitive edge in the global market. The pace of technology evolution requires continuous investment and strategic planning.
+
+\subsection{Problem 02: IT Infrastructure and Technology Dependency}
+
+Walton relies heavily on imported electronic components such as microchips, processors, and embedded systems from international suppliers. This creates multiple issues:
+
+\begin{problembox}{Dependency Challenges}
+\begin{itemize}[nosep]
+  \item High procurement cost due to foreign dependency
+  \item Vulnerability to global supply chain disruptions
+  \item Currency exchange risks affecting pricing
+  \item Limited control over core technology
+\end{itemize}
+\end{problembox}
+
+This dependency increases production costs and reduces Walton's long-term technological independence, making the organization vulnerable to external factors beyond its control.
+
+\subsection{Problem 03: Limited R\&D in Embedded Systems and Hardware Innovation}
+
+Although Walton manufactures finished products locally, a significant portion of core technologies is externally sourced. Key challenges include:
+
+\begin{problembox}{R\&D Limitations}
+\begin{itemize}[nosep]
+  \item Lack of in-house chip design and embedded system development
+  \item Dependence on third-party firmware and hardware solutions
+  \item Limited innovation capability in core product technology
+\end{itemize}
+\end{problembox}
+
+This restricts Walton's ability to develop fully indigenous and competitive high-tech products that can differentiate it in the global market.
+
+\subsection{Problem 04: Enterprise System Integration Issues}
+
+Walton uses multiple enterprise systems such as ERP, supply chain management, and production monitoring systems. However, lack of proper integration leads to:
+
+\begin{problembox}{System Integration Problems}
+\begin{itemize}[nosep]
+  \item Data inconsistency across departments
+  \item Delayed reporting and decision-making
+  \item Inefficient communication between systems
+\end{itemize}
+\end{problembox}
+
+This reduces operational efficiency and limits the effectiveness of digital transformation initiatives across the organization.
+
+\subsection{Problem 05: Lack of Skilled IT and Automation Workforce}
+
+As Walton moves towards automation and smart manufacturing, the demand for skilled professionals is increasing. However:
+
+\begin{problembox}{Workforce Challenges}
+\begin{itemize}[nosep]
+  \item Shortage of experts in AI, IoT, and embedded systems
+  \item High cost of training and skill development
+  \item Migration of skilled workers to international markets
+\end{itemize}
+\end{problembox}
+
+This creates a gap between technological needs and available human resources, affecting long-term growth and innovation capabilities.
+
+\section{Conclusion}
+
+Walton Hi-Tech Industries PLC has emerged as a major player in the electronics manufacturing industry, both nationally and internationally. Its growth trajectory reflects strong strategic planning, industrial capability, and commitment to innovation. However, the organization's continued expansion has introduced significant challenges in technological adaptation, supply chain management, and operational efficiency. 
+
+These issues highlight the necessity for structured analysis and system improvement. Addressing these challenges is essential for Walton to sustain its competitive position and achieve its long-term vision of becoming a globally admired brand. The following chapters will explore these problems in detail and propose effective solutions through comprehensive feasibility analysis and strategic planning.
+
+\newpage
+
+% ================================================================
+\chapter{Initial Feasibility Study}
+% ================================================================
+
+\section{Introduction}
+
+Walton Hi-Tech Industries PLC, one of the leading electronics manufacturing companies in Bangladesh, has experienced rapid growth over the past two decades. Starting from a single product line, the company has expanded into a diversified industrial organization with operations in more than 40 countries and a workforce exceeding 35,000 employees. This expansion has significantly contributed to Bangladesh's industrial development and global market presence. 
+
+However, as Walton continues to scale its operations and compete in the international market, the complexity of its technological, operational, and organizational systems has increased substantially. Managing large-scale production, integrating modern technologies, and maintaining efficiency across multiple departments require a strong and well-structured IT and operational framework. 
+
+This chapter presents an Initial Feasibility Study that evaluates the key technological and IT-related challenges identified in the previous chapter. The study aims to assess the practicality, cost-effectiveness, and potential impact of proposed solutions for each problem. It focuses on three critical aspects: the current operational state, the desired future state, and the transition process required to achieve improvement.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.1.png}
+\caption{Feasibility Study Process Flow Diagram}
+\label{fig:feasibility_flow}
+\end{figure}
+
+The feasibility analysis is conducted based on Technical, Economic, and Operational (TEO) considerations, ensuring that each proposed solution aligns with Walton's business objectives and long-term vision. By analyzing these factors, the study provides a structured foundation for decision-making, helping Walton optimize its resources, enhance efficiency, and strengthen its position as a globally competitive technology-driven organization.
+
+\section{Initial Feasibility Analysis}
+
+This feasibility assessment evaluates solutions to key technology and IT-related challenges faced by Walton Hi-Tech Industries PLC. As a rapidly growing manufacturing organization with global operations, Walton is increasingly dependent on advanced technologies, efficient IT systems, and continuous innovation to sustain its competitive position. 
+
+The study analyzes the feasibility of proposed solutions based on Technical, Economic, and Operational (TEO) considerations. It incorporates insights from industry best practices, global manufacturing standards, and the evolving technological landscape in Bangladesh. The goal is to ensure that each proposed solution is practical, cost-effective, and aligned with Walton's long-term strategic objectives. 
+
+The recommendations focus on improving technological capability, reducing external dependency, enhancing system integration, and strengthening workforce skills. These solutions aim to increase productivity, support scalability, and ensure sustainable growth while maintaining Walton's position as a leading electronics manufacturer.
+
+\subsection{Problem 01: Technological Adaptation and Innovation Gap}
+
+\subsubsection{Statement of the Problem}
+
+With increasing global competition, Walton must continuously adopt advanced technologies to remain competitive. The key challenges are:
+
+\begin{itemize}[label={\textcolor{accent}{●}},leftmargin=*]
+  \item High cost of adopting new technologies limiting investment capacity
+  \item Difficulty in integrating modern systems with existing legacy infrastructure
+  \item Slow pace of innovation compared to established global competitors
+\end{itemize}
+
+These challenges hinder Walton's ability to rapidly adapt to technological changes and maintain a competitive edge in the rapidly evolving global market.
+
+\subsubsection{Summary of Findings}
+
+The feasibility analysis indicates that while technological adoption requires significant investment, a phased and strategic implementation approach can make the process manageable. Adoption of modern technologies is technically feasible and can significantly improve production efficiency and innovation capacity if implemented gradually through careful planning and resource allocation.
+
+\subsubsection{Details of Findings}
+
+\begin{itemize}[label={\small$\bullet$}]
+  \item \textbf{Technical Feasibility:} Existing systems can support gradual upgrades, though full replacement may not be immediately viable. Hybrid integration approaches combining legacy and modern systems are recommended for seamless transition.
+  
+  \item \textbf{Economic Feasibility:} Initial investment is high but justified by long-term benefits including increased productivity, reduced operational cost, and improved product quality.
+  
+  \item \textbf{Operational Feasibility:} Implementation may temporarily disrupt workflows, but proper planning and comprehensive training can minimize these impacts and ensure smooth transition.
+  
+  \item \textbf{Competitive Impact:} Faster adoption of advanced technologies will help Walton compete more effectively with global brands and establish stronger market presence.
+\end{itemize}
+
+\subsubsection{Recommendation}
+
+To effectively address the technological adaptation and innovation gap, Walton should implement a comprehensive and structured technology transformation strategy:
+
+\begin{recommendationbox}{Technology Transformation Strategy}
+\textbf{Phased Technology Adoption:} Prioritize high-impact areas such as smart manufacturing, automation, and AI-driven quality control with gradual implementation to manage costs.
+
+\textbf{Legacy System Modernization:} Introduce hybrid integration where modern technologies work alongside existing systems before full transition.
+
+\textbf{Strategic Partnerships:} Collaborate with global technology providers and research institutions to access advanced technologies.
+
+\textbf{Investment in R\&D:} Establish or strengthen internal Research \& Development units focused on emerging technologies.
+
+\textbf{Technology Roadmap:} Create a 5--10 year technology roadmap aligned with business goals.
+
+\textbf{Workforce Upskilling:} Provide continuous training in automation, embedded systems, and AI technologies.
+
+\textbf{Pilot Projects:} Test new technologies before large-scale deployment to reduce risks.
+\end{recommendationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.2.png}
+\caption{Strategy to overcome Technological Adaptation and Innovation Gap}
+\label{fig:tech_strategy}
+\end{figure}
+
+By combining these approaches, Walton can gradually reduce its technological gap and build sustainable competitive advantage.
+
+\subsection{Problem 02: IT Infrastructure and Technology Dependency}
+
+\subsubsection{Statement of the Problem}
+
+Walton relies heavily on imported electronic components such as microchips, processors, and embedded systems. Key challenges include:
+
+\begin{itemize}[label={\textcolor{accent}{●}},leftmargin=*]
+  \item High procurement cost due to foreign technology dependency
+  \item Vulnerability to global supply chain disruptions and geopolitical risks
+  \item Currency exchange risks significantly affecting pricing and profit margins
+  \item Limited control over core technology development and innovation
+\end{itemize}
+
+This dependency increases overall production costs and reduces long-term technological independence.
+
+\subsubsection{Summary of Findings}
+
+The feasibility analysis indicates that while complete independence from foreign technology is not immediately achievable, a partial localization and diversification strategy is both feasible and beneficial. Reducing dependency through gradual investment in local capabilities can significantly improve cost efficiency and supply stability.
+
+\subsubsection{Details of Findings}
+
+\begin{itemize}[label={\small$\bullet$}]
+  \item \textbf{Technical Feasibility:} Developing full semiconductor manufacturing locally is complex; however, component assembly and testing can be established in phases.
+  
+  \item \textbf{Economic Feasibility:} Initial investment is high, but long-term savings can be achieved through reduced import costs and minimized supply disruptions.
+  
+  \item \textbf{Operational Feasibility:} Transitioning to hybrid sourcing (local + global) can be implemented gradually without major disruption.
+  
+  \item \textbf{Risk Analysis:} Dependence on limited suppliers increases vulnerability to global crises and trade restrictions.
+\end{itemize}
+
+\subsubsection{Recommendation}
+
+\begin{recommendationbox}{Supply Chain Diversification Strategy}
+\textbf{Diversified Supplier Network:} Source components from multiple international markets to avoid single-source dependency.
+
+\textbf{Local Capability Development:} Invest in local assembly plants and testing facilities for less complex components.
+
+\textbf{Strategic Partnerships:} Collaborate with semiconductor companies to transfer technology knowledge.
+
+\textbf{Government Collaboration:} Work with government on developing local electronics ecosystems.
+
+\textbf{Currency Risk Management:} Implement hedging strategies and long-term contracts.
+
+\textbf{Long-Term Roadmap:} Develop a plan to increase self-reliance over 5--10 years.
+\end{recommendationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.3.png}
+\caption{Strategy to Reduce IT Infrastructure and Technology Dependency}
+\label{fig:it_strategy}
+\end{figure}
+
+\subsection{Problem 03: Limited R\&D in Embedded Systems and Hardware Innovation}
+
+\subsubsection{Statement of the Problem}
+
+Although Walton manufactures finished products locally, core technologies are sourced externally. Challenges include:
+
+\begin{itemize}[label={\textcolor{accent}{●}},leftmargin=*]
+  \item Lack of in-house chip design and embedded system development capabilities
+  \item Dependence on third-party firmware and hardware solutions limiting customization
+  \item Limited innovation capability in core product technology restricting differentiation
+\end{itemize}
+
+This restricts Walton's ability to develop fully indigenous and competitive high-tech products.
+
+\subsubsection{Summary of Findings}
+
+Developing strong in-house R\&D capabilities in embedded systems and hardware innovation is essential and achievable long-term. Gradual development of internal expertise can reduce external dependency and enhance innovation capacity despite significant initial investments required.
+
+\subsubsection{Details of Findings}
+
+\begin{itemize}[label={\small$\bullet$}]
+  \item \textbf{Technical Feasibility:} Establishing embedded system labs and firmware development teams is achievable with proper infrastructure and skilled engineers.
+  
+  \item \textbf{Economic Feasibility:} Initial investment in R\&D facilities is high, but long-term benefits include reduced licensing costs and increased product value.
+  
+  \item \textbf{Operational Feasibility:} R\&D activities can be integrated alongside existing production processes without major disruption.
+  
+  \item \textbf{Innovation Impact:} Developing proprietary technologies will allow differentiation and more effective competition with global brands.
+\end{itemize}
+
+\subsubsection{Recommendation}
+
+\begin{recommendationbox}{R\&D Capability Development Strategy}
+\textbf{Establish Dedicated R\&D Centers:} Create specialized labs for embedded systems, firmware, and hardware design.
+
+\textbf{University Collaboration:} Partner with local universities and research institutions for talent development.
+
+\textbf{Talent Development:} Invest in training engineers in embedded systems and chip design.
+
+\textbf{Gradual Technology Ownership:} Start with firmware customization, progressing toward deeper hardware innovation.
+
+\textbf{IP Development:} Focus on developing proprietary designs and patents.
+
+\textbf{Innovation Funding:} Allocate fixed percentage of revenue to R\&D initiatives.
+\end{recommendationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.4.png}
+\caption{Strategy for Enhancing Embedded Systems R\&D and Hardware Innovation Capability}
+\label{fig:rd_strategy}
+\end{figure}
+
+\subsection{Problem 04: Enterprise System Integration Issues}
+
+\subsubsection{Statement of the Problem}
+
+Walton utilizes multiple enterprise systems that lack proper integration, creating challenges:
+
+\begin{itemize}[label={\textcolor{accent}{●}},leftmargin=*]
+  \item Data inconsistency across different departments and systems
+  \item Delayed reporting and strategic decision-making due to isolated data sources
+  \item Inefficient communication between systems affecting operational coordination
+\end{itemize}
+
+These issues reduce operational efficiency and limit effectiveness of digital transformation initiatives.
+
+\subsubsection{Summary of Findings}
+
+Integrating enterprise systems into a unified platform is technically achievable and highly beneficial. While initial implementation requires investment, long-term gains in efficiency and accuracy significantly outweigh costs.
+
+\subsubsection{Details of Findings}
+
+\begin{itemize}[label={\small$\bullet$}]
+  \item \textbf{Technical Feasibility:} Modern integration solutions including APIs and middleware can connect existing systems without complete replacement.
+  
+  \item \textbf{Economic Feasibility:} Integration investment reduces long-term operational costs by minimizing redundancy and manual work.
+  
+  \item \textbf{Operational Feasibility:} Implementation can proceed in phases starting with critical systems, ensuring minimal operational disruption.
+  
+  \item \textbf{Data Management:} Isolated systems currently create data silos leading to inconsistencies and duplications.
+\end{itemize}
+
+\subsubsection{Recommendation}
+
+\begin{recommendationbox}{Enterprise System Integration Strategy}
+\textbf{Unified ERP Platform:} Implement centralized ERP system connecting all departments.
+
+\textbf{API Integration:} Use APIs and middleware for real-time data exchange between systems.
+
+\textbf{Data Standardization:} Establish standard data formats ensuring consistency across systems.
+
+\textbf{Cloud Infrastructure:} Transition to cloud-based systems for scalability and accessibility.
+
+\textbf{Real-Time Dashboards:} Implement analytics dashboards for faster decision-making.
+
+\textbf{Phased Implementation:} Begin with critical systems before gradual expansion.
+\end{recommendationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.5.png}
+\caption{Strategy for Enterprise System Integration and Data Synchronization}
+\label{fig:erp_strategy}
+\end{figure}
+
+\subsection{Problem 05: Lack of Skilled IT and Automation Workforce}
+
+\subsubsection{Statement of the Problem}
+
+As Walton transitions towards automation and smart manufacturing, skilled professionals are in short supply. Challenges include:
+
+\begin{itemize}[label={\textcolor{accent}{●}},leftmargin=*]
+  \item Shortage of experts in AI, IoT, and embedded systems in local market
+  \item High cost of training and ongoing skill development programs
+  \item Migration of skilled workers to international markets seeking better opportunities
+\end{itemize}
+
+This creates significant gap between technological requirements and available human resources.
+
+\subsubsection{Summary of Findings}
+
+Addressing the workforce skill gap is essential and achievable through structured training programs and strategic partnerships. While development requires time and investment, it offers substantial long-term benefits in productivity improvement and technological growth support.
+
+\subsubsection{Details of Findings}
+
+\begin{itemize}[label={\small$\bullet$}]
+  \item \textbf{Technical Feasibility:} Training programs in AI, automation, and embedded systems can be implemented through internal and external initiatives.
+  
+  \item \textbf{Economic Feasibility:} Training investment reduces long-term costs associated with hiring foreign experts and operational inefficiencies.
+  
+  \item \textbf{Operational Feasibility:} Skill development programs can be conducted alongside regular operations without major disruption.
+  
+  \item \textbf{Talent Retention:} Skilled employees often migrate internationally, creating continuous talent gaps requiring proactive management.
+\end{itemize}
+
+\subsubsection{Recommendation}
+
+\begin{recommendationbox}{Workforce Development and Retention Strategy}
+\textbf{Training Programs:} Develop continuous initiatives in AI, IoT, and automation for technical staff.
+
+\textbf{University Partnership:} Collaborate with universities for specialized training and internship programs.
+
+\textbf{Training Centers:} Establish internal facilities focused on smart manufacturing and automation.
+
+\textbf{Employee Retention:} Provide competitive compensation, career growth, and retention incentives.
+
+\textbf{Knowledge Transfer:} Bring international experts temporarily to train local employees.
+
+\textbf{Government Support:} Collaborate on developing national skilled workforce initiatives.
+\end{recommendationbox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure2.6.png}
+\caption{Strategy for Developing Skilled IT and Automation Workforce}
+\label{fig:workforce_strategy}
+\end{figure}
+
+\section{Conclusion}
+
+The Initial Feasibility Analysis of Walton Hi-Tech Industries PLC highlights several critical challenges related to technology, IT infrastructure, and human resources, which directly impact organizational efficiency, innovation capability, and global competitiveness. 
+
+The analysis reveals that Walton's technological adaptation gap, dependency on foreign technology, limited R\&D capability, lack of system integration, and shortage of skilled workforce are interconnected issues affecting overall performance. These challenges collectively slow digital transformation, increase operational costs, and limit global competitiveness.
+
+However, the feasibility study confirms that practical and achievable solutions exist. By adopting structured approaches based on Technical, Economic, and Operational (TEO) factors, Walton can overcome these barriers through:
+
+\begin{itemize}[label={\textcolor{primary}{✓}},leftmargin=*]
+  \item Phased adoption of advanced technologies reducing implementation risks
+  \item Development of local technological capabilities enhancing self-reliance
+  \item Strengthening internal R\&D and innovation capabilities
+  \item Implementing integrated enterprise systems improving operational efficiency
+  \item Investing in workforce training and retention supporting technological advancement
+\end{itemize}
+
+These solutions are technically viable, economically justified, and operationally implementable with minimal disruption when executed in carefully planned phases. The strategic recommendations provide a roadmap for transforming Walton into a more efficient, innovative, and competitive global organization.
+
+\newpage
+
+% ================================================================
+\chapter{Project Planning}
+% ================================================================
+
+\section{Introduction}
+
+Project planning is a fundamental phase in Information System Analysis and Design, where strategic ideas are transformed into a structured and actionable roadmap. It provides a clear framework for organizing resources, defining responsibilities, setting timelines, and ensuring that all project activities are aligned with organizational goals. Effective planning is essential for minimizing uncertainties, optimizing resource utilization, and maintaining control over the overall implementation process.
+
+Walton Hi-Tech Industries PLC operates in a highly competitive and technology-driven environment, where large-scale operations and continuous innovation demand a well-coordinated approach to system development and improvement. The introduction of advanced technologies such as integrated ERP systems, automation, and enhanced research and development capabilities requires careful planning to ensure smooth implementation without disrupting existing operations. 
+
+A structured project planning approach helps in coordinating multiple departments, managing dependencies between tasks, and ensuring that technological transitions are executed efficiently. This chapter presents a comprehensive overview of the planning strategies required for successful execution of proposed systems, focusing on stakeholder engagement, scheduling, cost estimation, quality assurance, and risk management.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1.2cm,auto]
+  \node[phase] (req) {Requirement Analysis};
+  \node[phase] (des) [right=1.8cm of req] {System Design};
+  \node[phase] (inf) [right=1.8cm of des] {Infrastructure Setup};
+  \node[phase] (dev) [below=1.2cm of des] {Development \& Integration};
+  \node[phase] (test) [right=1.8cm of dev] {Testing \& Validation};
+  \node[phase] (train) [right=1.8cm of test] {Training \& Deployment};
+
+  \draw[arrow] (req) -- (des) -- (inf);
+  \draw[arrow] (des) -- (dev) -- (test) -- (train);
+  \draw[biarrow] (inf) -- (test);
+  \node[below=0.6cm of dev,font=\small] {Phased planning ensures iterative feedback and risk mitigation.};
+\end{tikzpicture}
+\caption{Feasibility and Planning Process Overview}
+\label{fig:planning_overview}
+\end{figure}
+
+\section{Stakeholder Engagement}
+
+Stakeholder engagement is a critical component ensuring successful involvement of all individuals and groups affected by system implementation. In large-scale organizations like Walton, projects impact multiple departments and external entities. Identifying stakeholders, understanding expectations, and maintaining effective communication are essential.
+
+\subsection{Identification and Analysis of Stakeholders}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.1.png}
+\caption{Stakeholder Identification and Classification}
+\label{fig:stakeholder_identification}
+\end{figure}
+
+Stakeholders are individuals, groups, or organizations with interest in or influenced by the project. Proper identification reduces conflict and miscommunication. Stakeholders include:
+
+\subsubsection{Internal Stakeholders:}
+\begin{itemize}[label={\small$\blacktriangleright$}]
+  \item \textbf{Top Management:} Provide strategic direction and approve budgets
+  \item \textbf{Project Managers:} Coordinate activities and manage teams
+  \item \textbf{IT Department:} Implement systems and manage infrastructure
+  \item \textbf{Engineers and Technical Teams:} Develop systems and conduct R\&D
+  \item \textbf{Employees/End Users:} Primary users of new systems and processes
+\end{itemize}
+
+\subsubsection{External Stakeholders:}
+\begin{itemize}[label={\small$\blacktriangleright$}]
+  \item \textbf{Suppliers and Vendors:} Provide hardware, software, and services
+  \item \textbf{Government Bodies:} Ensure compliance with regulations and standards
+  \item \textbf{Customers:} Affected by product quality and service improvements
+  \item \textbf{Business Partners:} Collaborate on integration and data sharing
+\end{itemize}
+
+\subsection{Stakeholder Engagement Strategy}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.2.1.png}
+\caption{Stakeholder Power-Interest Matrix}
+\label{fig:stakeholder_matrix}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Stakeholder Engagement Matrix}
+\small
+\begin{tabularx}{\textwidth}{lccl}
+\toprule
+\textbf{Stakeholder Group} & \textbf{Interest} & \textbf{Influence} & \textbf{Strategy} \\
+\midrule
+Top Management & High & High & Close collaboration, regular updates \\
+Project Managers & High & High & Continuous communication \\
+IT Department & High & High & Technical meetings, active involvement \\
+Engineers \& Teams & High & Medium & Workshops, technical discussions \\
+Employees/End Users & High & Low & Training sessions, feedback collection \\
+Suppliers/Vendors & Medium & Medium & Coordination meetings, agreements \\
+Government/Regulators & Low & High & Formal reporting, compliance docs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Effective engagement strategies include regular meetings, training sessions, feedback mechanisms, collaborative decision-making, transparency in implementation, and continuous support programs. A well-structured communication plan ensures information reaches stakeholders at appropriate times through suitable channels.
+
+\subsubsection{Stakeholder Communication Strategy}
+
+Communication must be tailored to different stakeholder groups with appropriate frequency and detail level:
+
+\begin{enumerate}
+\item \textbf{Executive Leadership:} Monthly strategic reviews, high-level status updates, budget and timeline summaries
+\item \textbf{Department Heads:} Bi-weekly operational meetings, impact assessments, resource requirement discussions
+\item \textbf{Project Team:} Weekly detailed progress reviews, technical discussions, problem-solving sessions
+\item \textbf{End Users:} Training sessions, hands-on workshops, feedback collection, user support channels
+\item \textbf{External Partners:} Scheduled coordination meetings, deliverable reviews, contractual milestone updates
+\end{enumerate}
+
+\subsubsection{Change Management and Resistance Mitigation}
+
+Successfully managing organizational change requires:
+
+\begin{itemize}[label={$\bullet$}]
+\item \textbf{Early Communication:} Inform stakeholders about changes well in advance
+\item \textbf{Training Programs:} Comprehensive training on new systems and processes
+\item \textbf{Champions Network:} Identify and empower change advocates within departments
+\item \textbf{Feedback Mechanisms:} Establish channels for concerns and suggestions
+\item \textbf{Quick Wins:} Demonstrate early success to build confidence
+\item \textbf{Continuous Support:} Provide ongoing help desk and mentoring support
+\item \textbf{Performance Incentives:} Reward adoption and exemplary usage
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.3.4.png}
+\caption{Stakeholder Engagement and Communication Flow}
+\label{fig:stakeholder_flow}
+\end{figure}
+
+\section{Schedule Management}
+
+Schedule management ensures all activities complete within defined timeframes. It involves identifying tasks, sequencing activities, estimating duration, and developing a structured timeline. For Walton's complex implementation, effective scheduling is essential to coordinate departments and maintain operational continuity. Proper scheduling prevents delays, manages resource allocation, and coordinates interdependent activities.
+
+\subsection{Work Breakdown Structure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.2.1.png}
+\caption{Work Breakdown Structure and Project Components}
+\label{fig:wbs_structure}
+\end{figure}
+
+The project is divided into manageable components:
+
+\begin{enumerate}
+\item \textbf{Requirement Analysis:} Gathering system needs and user requirements
+\item \textbf{System Design:} Architecture development and database design
+\item \textbf{Infrastructure Setup:} Hardware, software, and network establishment
+\item \textbf{Development and Integration:} Module building and system integration
+\item \textbf{Testing:} Unit, integration, and system testing phases
+\item \textbf{Training and Deployment:} Employee training and phased rollout
+\item \textbf{Maintenance and Monitoring:} Ongoing support and improvement
+\end{enumerate}
+
+\subsubsection{Activity Sequencing and Dependencies}
+
+Activities must be properly sequenced considering:
+
+\begin{itemize}[label={\tiny$\star$}]
+\item \textbf{Finish-to-Start (FS):} One activity must complete before next begins (most common)
+\item \textbf{Start-to-Start (SS):} Activities start at same time with possible lag
+\item \textbf{Finish-to-Finish (FF):} Activities finish concurrently with possible lag
+\item \textbf{Start-to-Finish (SF):} Rare scenario where one activity start triggers another's finish
+\end{itemize}
+
+Critical path analysis identifies longest sequence of dependent activities. Delays on critical path delay entire project, while activities with slack time can shift without impacting timeline.
+
+\subsection{Project Timeline and Milestones}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.2.2.png}
+\caption{Project Timeline and Milestone Planning}
+\label{fig:timeline_milestones}
+\end{figure}
+
+Major milestones include:
+
+\begin{itemize}[label={$\star$}]
+  \item Completion of Requirement Analysis and System Design (Week 6)
+  \item Completion of Infrastructure Setup (Week 12)
+  \item Completion of ERP Integration Phase (Week 16)
+  \item Establishment of R\&D Facilities (Week 18)
+  \item Completion of Testing and Validation (Week 20)
+  \item Completion of Training Programs (Week 22)
+  \item Final System Deployment and Go-Live (Week 24)
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth,keepaspectratio]{grantchart.jpg}
+\caption{Project Gantt Chart — high-level timeline}
+\label{fig:grantchart}
+\end{figure}
+
+\subsection{Scheduling Strategy}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.2.4.png}
+\caption{Scheduling Strategy and Resource Planning}
+\label{fig:scheduling_strategy}
+\end{figure}
+
+Key strategies include:
+
+\begin{itemize}[label={\textcolor{waltonblue}{➤}}]
+  \item \textbf{Phased Implementation:} Implement systems in stages reducing risk and operational disruption
+  \item \textbf{Critical Path Management:} Focus on high-impact systems first
+  \item \textbf{Buffer Time Allocation:} Include contingency time for unexpected delays
+  \item \textbf{Resource Optimization:} Allocate resources efficiently avoiding bottlenecks
+  \item \textbf{Continuous Monitoring:} Track progress using project management tools
+  \item \textbf{Regular Reviews:} Periodic evaluation and schedule adjustments
+\end{itemize}
+
+\subsubsection{Resource Allocation and Leveling}
+
+Effective resource management includes:
+
+\begin{enumerate}
+\item \textbf{Resource Planning:} Identify required skills, expertise levels, and quantities per activity
+\item \textbf{Resource Allocation:} Assign specific individuals to tasks with clear responsibilities
+\item \textbf{Resource Leveling:} Balance workload across timeline to avoid over-allocation
+\item \textbf{Capacity Analysis:} Ensure sufficient resources available for critical path activities
+\item \textbf{Cross-Training:} Develop backup resources for critical skills to mitigate key-person risk
+\item \textbf{Performance Tracking:} Monitor resource utilization and productivity
+\end{enumerate}
+
+\subsubsection{Schedule Acceleration Techniques}
+
+If schedule compression is necessary:
+
+\begin{itemize}[label={$\circ$}]
+\item \textbf{Fast-Tracking:} Execute activities in parallel that were originally sequential (increases risk)
+\item \textbf{Crashing:} Accelerate activities by adding resources (increases costs)
+\item \textbf{Scope Reduction:} Defer non-critical features to later phases (acceptable if priorities align)
+\item \textbf{Extended Hours:} Request temporary overtime (sustainability and quality concerns)
+\item \textbf{Additional Teams:} Bring in external resources for specific expertise
+\end{itemize}
+
+\section{Cost Management and Budgeting}
+
+Cost management ensures project completion within financial constraints while maintaining quality. It involves estimating costs, planning budgets, and controlling expenses throughout project lifecycle. Effective cost management provides visibility into spending patterns and enables timely corrective actions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.3.1.png}
+\caption{Cost Estimation and Planning}
+\label{fig:cost_estimation}
+\end{figure}
+
+\subsection{Cost Estimation}
+
+Detailed cost estimation considers:
+
+\begin{itemize}[label={\small●}]
+  \item Hardware and infrastructure costs for system setup
+  \item Software licenses and development tools expenses
+  \item Personnel costs including contractors and consultants
+  \item Training and development programs for employees
+  \item Integration and implementation service charges
+  \item Maintenance and support costs post-implementation
+  \item Contingency reserves for unexpected expenses
+\end{itemize}
+
+\subsubsection{Cost Estimation Methodologies}
+
+Multiple approaches ensure comprehensive cost planning:
+
+\begin{enumerate}
+\item \textbf{Parametric Approach:} Based on historical data and statistical correlations between project characteristics and costs
+\item \textbf{Analogous Method:} Uses costs from similar completed projects with adjustments for scope differences
+\item \textbf{Bottom-Up Technique:} Aggregates individual task costs into complete project estimate
+\item \textbf{Three-Point Estimation:} Considers optimistic (O), pessimistic (P), and most likely (M) scenarios using formula: (O + 4M + P)/6
+\item \textbf{Resource-Based Calculation:} Multiplies required resources by their unit costs
+\end{enumerate}
+
+\subsection{Budget Control}
+
+Effective budget control involves:
+
+\begin{itemize}[label={\small●}]
+  \item Regular monitoring of actual expenses versus budgeted amounts
+  \item Documentation of all expenditures and cost variations
+  \item Variance analysis identifying cost overruns early
+  \item Corrective actions for controlling costs
+  \item Approval processes for additional expenditures
+  \item Financial reporting to stakeholders
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.3.2..png}
+\caption{Budget Control and Cost Monitoring}
+\label{fig:budget_control}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \begin{axis}[
+    width=11cm,
+    height=6cm,
+    xlabel=Activity,
+    ylabel=Cost (USD),
+    ybar,
+    bar width=0.65cm,
+    ymin=0,
+    ymax=250000,
+    xtick={1,2,3,4,5,6,7},
+    xticklabels={Req, Design, Infra, Dev, Test, Train, Deploy},
+    legend pos=north west,
+    grid=major,
+  ]
+    \addplot[fill=waltonblue,opacity=0.8] coordinates {(1,25000) (2,40000) (3,150000) (4,200000) (5,60000) (6,35000) (7,50000)};
+    \addplot[fill=secondary,opacity=0.6] coordinates {(1,5000) (2,8000) (3,30000) (4,40000) (5,12000) (6,7000) (7,10000)};
+  \end{axis}
+\end{tikzpicture}
+\caption{Project Cost Breakdown and Distribution by Activity}
+\label{fig:cost_breakdown}
+\end{figure}
+
+\section{Risk Management}
+
+Risk management identifies, analyzes, and controls potential threats affecting project success. For Walton's implementation, proactive risk management is essential. A comprehensive risk management strategy ensures that potential issues are identified early, analyzed thoroughly, and addressed through appropriate mitigation actions.
+
+\subsection{Risk Identification}
+
+Major risks include:
+
+\begin{itemize}[label={\textcolor{accent}{⚠}}]
+  \item Technological implementation failures disrupting operations
+  \item Budget overruns exceeding allocated resources
+  \item Project schedule delays from technical or resource issues
+  \item Employee resistance to new systems and processes
+  \item Data security threats and cybersecurity vulnerabilities
+  \item Vendor dependency and supply chain disruptions
+  \item Integration complexities with legacy systems
+\end{itemize}
+
+Risk identification methodologies include:
+\begin{enumerate}
+\item \textbf{Expert interviews} with domain specialists and stakeholders
+\item \textbf{Historical analysis} reviewing lessons learned from similar projects
+\item \textbf{Brainstorming sessions} with cross-functional teams
+\item \textbf{Risk checklists} covering technology, organization, and external factors
+\item \textbf{Documentation review} examining project requirements and constraints
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.4.2.png}
+\caption{Risk Identification and Assessment}
+\label{fig:risk_identification}
+\end{figure}
+
+\subsection{Risk Analysis and Mitigation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.4.4.png}
+\caption{Risk Analysis and Mitigation Strategies}
+\label{fig:risk_mitigation}
+\end{figure}
+
+Risk mitigation strategies include phased implementation, comprehensive training programs, robust security measures, vendor diversification, careful budget monitoring, and technical support teams. Contingency planning prepares alternative suppliers, emergency budget reserves, system rollback plans, disaster recovery procedures, and flexible scheduling.
+
+\section{Quality Assurance and Testing}
+
+Quality assurance ensures that implemented systems meet defined requirements and performance standards. It involves systematic testing, validation, and continuous improvement throughout project lifecycle. A robust QA strategy provides confidence in system reliability, security, and performance before production deployment.
+
+\subsection{Quality Standards}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figure3.5.png}
+\caption{Quality Assurance Standards and Dimensions}
+\label{fig:qa_standards}
+\end{figure}
+
+\begin{itemize}[label={\small$\checkmark$}]
+  \item System performance and reliability metrics
+  \item Data accuracy and consistency standards
+  \item User interface usability requirements
+  \item System integration completeness
+  \item Security and compliance requirements
+  \item Documentation quality standards
+\end{itemize}
+
+\subsubsection{Quality Metrics and KPIs}
+
+Key performance indicators include:
+
+\begin{enumerate}
+\item \textbf{Defect Detection Rate:} Number of defects identified per test phase
+\item \textbf{Defect Resolution Time:} Average time to fix reported defects
+\item \textbf{Test Coverage:} Percentage of code and functionality tested
+\item \textbf{System Availability:} Uptime percentage and reliability metrics
+\item \textbf{User Satisfaction:} Feedback scores from end-users
+\item \textbf{Performance Benchmarks:} Response times and throughput measurements
+\item \textbf{Security Compliance:} Compliance with security standards and policies
+\end{enumerate}
+
+\subsection{Testing Approaches}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=2.2cm,auto,scale=0.95]
+  \node[phase] (unit) {Unit\\Testing};
+  \node[phase] (integ) [right of=unit] {Integration\\Testing};
+  \node[phase] (system) [right of=integ] {System\\Testing};
+  \node[phase] (uat) [below of=unit] {User\\Acceptance};
+  \node[phase] (perf) [right of=uat] {Performance\\Testing};
+  \node[phase] (sec) [right of=perf] {Security\\Testing};
+  
+  \draw[arrow] (unit) -- (integ);
+  \draw[arrow] (integ) -- (system);
+  \draw[arrow] (unit) -- (uat);
+  \draw[arrow] (integ) -- (perf);
+  \draw[arrow] (system) -- (sec);
+  \draw[arrow] (uat) -- (perf);
+\end{tikzpicture}
+\caption{Integrated Quality Assurance Testing Phases and Flow}
+\label{fig:qa_phases}
+\end{figure}
+
+Comprehensive testing includes:
+
+\begin{itemize}[label={\small$\checkmark$}]
+  \item Unit testing validating individual components
+  \item Integration testing verifying system component interactions
+  \item System testing evaluating complete system functionality
+  \item User acceptance testing confirming user requirements
+  \item Performance testing assessing system speed and capacity
+  \item Security testing identifying vulnerabilities
+\end{itemize}
+
+\section{Implementation Readiness and Key Success Factors}
+
+Successful implementation requires careful attention to organizational readiness, stakeholder alignment, and critical success factors. Beyond formal planning, the human and organizational dimensions are equally important as technical preparations.
+
+\subsection{Organizational Readiness Assessment}
+
+Before implementation begins, assess organizational readiness across multiple dimensions:
+
+\begin{enumerate}
+\item \textbf{Technical Readiness:} Infrastructure, hardware, and software availability; integration capabilities
+\item \textbf{Resource Readiness:} Staff availability, skill levels, training completion, team composition
+\item \textbf{Process Readiness:} Updated procedures documented, approval workflows established, escalation paths defined
+\item \textbf{Data Readiness:} Data cleansing completed, data migration validation done, legacy system decommissioning planned
+\item \textbf{Organizational Readiness:} Management commitment demonstrated, change management prepared, communications issued
+\item \textbf{User Readiness:} User training completed, support structure established, feedback channels available
+\end{enumerate}
+
+\subsection{Critical Success Factors}
+
+Key factors determining project success include:
+
+\begin{itemize}[label={\small$\checkmark$}]
+\item \textbf{Executive Sponsorship:} Strong leadership commitment and visible support from top management
+\item \textbf{Clear Objectives:} Well-defined, measurable goals aligned with business strategy
+\item \textbf{Effective Communication:} Transparent, timely information flow to all stakeholders
+\item \textbf{Skilled Resources:} Competent team members with required technical and soft skills
+\item \textbf{Change Management:} Systematic approach to managing organizational transitions
+\item \textbf{Risk Management:} Proactive identification and mitigation of potential issues
+\item \textbf{Quality Focus:} Commitment to delivering quality solutions meeting all requirements
+\item \textbf{Stakeholder Engagement:} Active participation and buy-in from all stakeholder groups
+\end{itemize}
+
+\section{Conclusion}
+
+This chapter presented a comprehensive project planning framework for implementing proposed solutions at Walton Hi-Tech Industries PLC. It covered stakeholder engagement, schedule management, cost control, quality assurance, and risk management. Each component plays a vital role in ensuring efficient project execution and objective achievement.
+
+A structured and phased planning approach enables effective resource management, cross-departmental coordination, and risk minimization. By integrating proper scheduling, cost monitoring, quality control, and risk mitigation strategies, Walton can enhance implementation success and ensure long-term operational efficiency. This planning framework provides the foundation for successful system transformation, organizational capability enhancement, and sustainable competitive advantage in the global electronics manufacturing industry.
+
+
+
+\end{document}

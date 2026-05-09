@@ -1,0 +1,25 @@
+# Large executables and archives
+*.exe
+*.zip
+*.msi
+
+# LaTeX build artifacts
+*.pdf
+*.log
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.dvi
+*.fdb_latexmk
+*.fls
+*.xdv
+
+# Build directories
+mincat/
+tectonic-bin/
+
+# OS files
+.DS_Store
+Thumbs.db
